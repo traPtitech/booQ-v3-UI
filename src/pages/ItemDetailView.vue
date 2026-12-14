@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import AppHeader from '@/shared/components/AppHeader.vue';
-import ChipButton from '@/shared/components/ChipButton.vue';
 import ChipCard from '@/shared/components/ChipCard.vue';
 import BorrowDialog from '@/features/item-detail/BorrowDialog.vue';
 import {
@@ -15,6 +14,7 @@ import ExpandableDescription from '@/shared/components/ExpandableDescription.vue
 
 import ItemOwners from '@/features/item-detail/ItemOwners.vue';
 import ItemComments from '@/features/item-detail/ItemComments.vue';
+import TagInput from '@/features/item-tags/TagInput.vue';
 import { mockBorrow } from '@/features/item-detail/mockBorrow';
 import type {
   BorrowFormValues,
@@ -67,6 +67,14 @@ watch(
     notification.value = '';
   },
 );
+
+// API接続時に、タグ専用 API への送信に置き換える。
+function addTag(tag: string) {
+  tags.value = [...tags.value, tag];
+}
+function removeTag(tag: string) {
+  tags.value = tags.value.filter((value) => value !== tag);
+}
 
 function openBorrow(owner?: ItemOwnership) {
   if (submitting.value) return;
@@ -168,15 +176,7 @@ function addComment(body: string) {
           :text="item.description"
         />
         <p v-else :class="$style.description">{{ item.description }}</p>
-        <div :class="$style.tags">
-          <ChipButton
-            v-for="tag in tags"
-            :key="tag"
-            :label="tag"
-            type="show-close"
-            @close="tags = tags.filter((value) => value !== tag)"
-          />
-        </div>
+        <TagInput :tags="tags" @add="addTag" @remove="removeTag" />
       </section>
 
       <template v-if="equipment">
@@ -329,11 +329,6 @@ function addComment(body: string) {
   color: var(--color-text-dimmed);
   font-size: 16px;
   line-height: 1.5;
-}
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 .statusSection {
   display: flex;
