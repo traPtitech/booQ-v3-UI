@@ -14,7 +14,6 @@ import { Icon } from '@iconify/vue';
 import ExpandableDescription from '@/features/item-detail/ExpandableDescription.vue';
 
 import ItemOwners from '@/features/item-detail/ItemOwners.vue';
-import ItemOwnersModal from '@/features/item-detail/ItemOwnersModal.vue';
 import ItemComments from '@/features/item-detail/ItemComments.vue';
 import { mockBorrow } from '@/features/item-detail/mockBorrow';
 import type {
@@ -24,12 +23,8 @@ import type {
   ItemOwnership,
 } from '@/features/item-detail/types';
 
-const props = defineProps<{
-  kind: ItemKind;
-  ownersVariant?: 'inline' | 'modal';
-  ownerCount?: number;
-}>();
-const owners = computed(() => mockOwners.slice(0, props.ownerCount));
+const props = defineProps<{ kind: ItemKind }>();
+const owners = mockOwners;
 const item = computed(() => itemDetails[props.kind]);
 const equipment = computed(() => props.kind === 'equipment');
 const liked = ref(item.value.liked);
@@ -41,8 +36,6 @@ const tags = ref([...item.value.tags]);
 const comment = ref<string | undefined>('');
 const comments = ref([...item.value.comments]);
 const dialogVisible = ref(false);
-const ownerListVisible = ref(false);
-const returnToOwners = ref(false);
 const selectedOwner = ref<ItemOwnership>();
 const submitting = ref(false);
 const submitError = ref('');
@@ -60,11 +53,9 @@ watch(dialogVisible, (visible) => {
 const notification = ref('');
 
 watch(
-  () => [props.kind, props.ownersVariant],
+  () => props.kind,
   () => {
     cancelBorrow();
-    ownerListVisible.value = false;
-    returnToOwners.value = false;
     selectedOwner.value = undefined;
     submitError.value = '';
     liked.value = item.value.liked;
@@ -77,20 +68,12 @@ watch(
   },
 );
 
-function openBorrow(owner?: ItemOwnership, fromList = false) {
+function openBorrow(owner?: ItemOwnership) {
   if (submitting.value) return;
-  returnToOwners.value = fromList;
   selectedOwner.value = owner;
   submitError.value = '';
   notification.value = '';
   dialogVisible.value = true;
-}
-
-function finishBorrowClose() {
-  if (returnToOwners.value && props.ownersVariant === 'modal') {
-    returnToOwners.value = false;
-    ownerListVisible.value = true;
-  }
 }
 
 async function submitBorrow(values: BorrowFormValues) {
@@ -116,7 +99,6 @@ async function submitBorrow(values: BorrowFormValues) {
   try {
     await mockBorrow(request, controller.signal);
     if (controller.signal.aborted) return;
-    returnToOwners.value = false;
     dialogVisible.value = false;
     notification.value =
       request.kind === 'equipment'
@@ -227,13 +209,6 @@ function addComment(body: string) {
           @click="openBorrow(undefined)"
         />
       </template>
-      <ItemOwnersModal
-        v-else-if="ownersVariant === 'modal'"
-        :key="kind"
-        v-model:list-visible="ownerListVisible"
-        :owners="owners"
-        @select="openBorrow"
-      />
       <ItemOwners v-else :key="kind" :owners="owners" @select="openBorrow" />
       <ItemComments
         v-model:draft="comment"
@@ -250,7 +225,6 @@ function addComment(body: string) {
     :submitting="submitting"
     :submit-error="submitError"
     @submit="submitBorrow"
-    @after-hide="finishBorrowClose"
   />
 </template>
 
