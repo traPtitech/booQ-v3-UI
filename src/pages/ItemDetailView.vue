@@ -11,7 +11,7 @@ import {
 } from '@/features/item-detail/mockData';
 import AppNotification from '@/shared/components/AppNotification.vue';
 import { Icon } from '@iconify/vue';
-import ExpandableDescription from '@/features/item-detail/ExpandableDescription.vue';
+import ExpandableDescription from '@/shared/components/ExpandableDescription.vue';
 
 import ItemOwners from '@/features/item-detail/ItemOwners.vue';
 import ItemComments from '@/features/item-detail/ItemComments.vue';
