@@ -72,7 +72,13 @@ export const itemDetails = {
 };
 
 export const owners: ItemOwnership[] = [
-  { ownershipId: 1, name: 's9', status: 'available' },
+  {
+    ownershipId: 1,
+    name: 's9',
+    status: 'available',
+    comment:
+      '部室の棚の右側に置いてあります。汚さないようにお願いします。返すときは traQ で一言ください。',
+  },
   { ownershipId: 2, name: 'quarantineeeeeeeeee', status: 'available' },
   {
     ownershipId: 3,
@@ -80,8 +86,19 @@ export const owners: ItemOwnership[] = [
     status: 'available',
     comment: 'ひとことコメント',
   },
-  { ownershipId: 4, name: 's9', status: 'borrowed', returnDate: '12/31' },
-  { ownershipId: 5, name: 's9', status: 'unavailable' },
+  {
+    ownershipId: 4,
+    name: 's9',
+    status: 'borrowed',
+    returnDate: '12/31',
+    comment: '年明けに戻ってくる予定です',
+  },
+  {
+    ownershipId: 5,
+    name: 's9',
+    status: 'unavailable',
+    comment: '今は自分で読み返しているので貸せません',
+  },
   ...Array.from({ length: 10 }, (_, index) => ({
     ownershipId: index + 6,
     name: 's9',

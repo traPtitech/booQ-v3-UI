@@ -6,12 +6,14 @@ import TextInput from '@/shared/components/TextInput.vue';
 import DateTimePicker from '@/shared/components/DateTimePicker.vue';
 import RadioCard from '@/shared/components/RadioCard.vue';
 import ChipCard from '@/shared/components/ChipCard.vue';
+import IconAvatar from '@/shared/components/IconAvatar.vue';
 
 const props = withDefaults(
   defineProps<{
     kind: ItemKind;
     title: string;
     owner?: string;
+    ownerComment?: string;
     submitting?: boolean;
     submitError?: string;
   }>(),
@@ -75,6 +77,13 @@ function reset() {
         ><strong>「{{ title }}」</strong>を借りようとしています</template
       >
     </template>
+    <div v-if="personal && ownerComment" :class="$style.ownerSpeech">
+      <IconAvatar v-if="owner" :name="owner" :pixel="40" />
+      <p :class="$style.speechBubble">
+        <span class="sr-only">@{{ owner }} さんのコメント: </span
+        >{{ ownerComment }}
+      </p>
+    </div>
     <form :aria-busy="submitting" @submit.prevent="submit">
       <fieldset :disabled="submitting" :class="$style.form">
         <div :class="$style.fields">
@@ -168,6 +177,45 @@ function reset() {
 }
 .methods > * {
   display: grid;
+}
+.ownerSpeech {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 24px;
+}
+.speechBubble {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--color-background);
+  box-shadow: inset 0 0 0 1px var(--color-secondary-container);
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.speechBubble::before,
+.speechBubble::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  width: 7px;
+  height: 12px;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+/* しっぽの枠線。枠線の色の三角に、1px 内側へずらした背景色の三角を重ねる */
+.speechBubble::after {
+  left: -7px;
+  background: var(--color-secondary-container);
+}
+.speechBubble::before {
+  z-index: 1;
+  left: -5.5px;
+  background: var(--color-background);
 }
 .actions {
   display: flex;

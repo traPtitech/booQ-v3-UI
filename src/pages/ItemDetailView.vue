@@ -222,6 +222,7 @@ function addComment(body: string) {
     :kind="kind"
     :title="item.title"
     :owner="selectedOwner?.name"
+    :owner-comment="selectedOwner?.comment"
     :submitting="submitting"
     :submit-error="submitError"
     @submit="submitBorrow"
