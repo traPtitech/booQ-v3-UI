@@ -5,6 +5,7 @@ import CheckboxField from '@/shared/components/CheckboxField.vue';
 import ChipCard from '@/shared/components/ChipCard.vue';
 import TextArea from '@/shared/components/TextArea.vue';
 import TextInput from '@/shared/components/TextInput.vue';
+import RegisterImage from './RegisterImage.vue';
 import type { RegisterFormValues } from './types';
 
 const props = defineProps<{
@@ -73,6 +74,11 @@ function submit() {
         :disabled="!canSubmit"
       />
     </fieldset>
+    <RegisterImage
+      v-model="values.image"
+      :alt="values.name"
+      :disabled="disabled"
+    />
   </form>
 </template>
 
