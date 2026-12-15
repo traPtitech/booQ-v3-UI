@@ -8,6 +8,8 @@ export type FormImage =
   | null;
 
 export interface RegisterFormValues {
+  // 選んだ候補の ISBN。入力欄はなく、物品との対応を残すために登録時に送る。なければ null。
+  isbn: string | null;
   name: string;
   description: string;
   tags: string[];
@@ -17,6 +19,7 @@ export interface RegisterFormValues {
 
 export function emptyForm(): RegisterFormValues {
   return {
+    isbn: null,
     name: '',
     description: '',
     tags: [],
