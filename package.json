@@ -17,12 +17,14 @@
     "@iconify-json/mingcute": "^1.2.7",
     "@iconify/vue": "^5.0.0",
     "@primeuix/themes": "^2.0.3",
+    "barcode-detector": "3.2.6",
     "openapi-typescript-fetch": "^2.2.1",
     "pinia": "^3.0.4",
     "primevue": "^4.5.4",
     "tailwindcss-primeui": "^0.6.1",
     "vue": "^3.5.28",
-    "vue-router": "^4.6.4"
+    "vue-router": "^4.6.4",
+    "zxing-wasm": "3.1.9"
   },
   "engines": {
     "node": "24.x"
