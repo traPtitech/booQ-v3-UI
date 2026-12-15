@@ -36,10 +36,12 @@ const model = defineModel<string>();
   position: relative;
   display: block;
   max-width: 100%;
+  height: 100%;
 }
 
 .container {
   display: flex;
+  height: 100%;
   padding: 16px;
   border-radius: 4px;
   flex-direction: column;
