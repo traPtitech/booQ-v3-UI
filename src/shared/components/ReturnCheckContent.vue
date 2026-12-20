@@ -144,7 +144,6 @@ const handleReturn = async () => {
         ]"
       >
         返却期限: {{ formatDueAt(transaction.dueAt) }}
-        <template v-if="overdue">（期限切れ）</template>
       </p>
       <div class="mx-auto mt-8 flex max-w-[480px] justify-center px-4">
         <TextInput
