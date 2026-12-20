@@ -36,7 +36,7 @@
     "eslint": "^9.0.0",
     "eslint-config-prettier": "^9.1.2",
     "eslint-plugin-vue": "^9.33.0",
-    "openapi-typescript": "^6.7.6",
+    "openapi-typescript": "^7.13.0",
     "postcss": "^8.5.6",
     "postcss-normalize": "^10.0.1",
     "prettier": "^3.8.1",
