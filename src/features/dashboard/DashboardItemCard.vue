@@ -51,7 +51,7 @@ const overdue = computed(() =>
 const dueLabel = computed(() => {
   const { dueAt } = props.entry.transaction;
   if (dueAt === undefined) return '返却期限なし';
-  return `${formatDueAt(dueAt)} まで${overdue.value ? '（期限切れ）' : ''}`;
+  return `${formatDueAt(dueAt)} まで`;
 });
 
 const partnerLabel = computed(() => {
