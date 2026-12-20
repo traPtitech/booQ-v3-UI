@@ -3,203 +3,248 @@
  * Do not make direct changes to the file.
  */
 
-/** OneOf type helpers */
-type Without<T, U> = { [P in Exclude<keyof T, keyof U>]?: never };
-type XOR<T, U> = T | U extends object
-  ? (Without<T, U> & U) | (Without<U, T> & T)
-  : T | U;
-type OneOf<T extends any[]> = T extends [infer Only]
-  ? Only
-  : T extends [infer A, infer B, ...infer Rest]
-    ? OneOf<[XOR<A, B>, ...Rest]>
-    : never;
-
 export interface paths {
   '/items': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
     /** 物品の一覧を取得します。 */
     get: operations['getItems'];
-    /** 物品を新しく登録します。 */
+    put?: never;
+    /** 物品を登録します。 */
     post: operations['postItem'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/items/{itemId}': {
-    /** 物品の詳細情報を取得します。 */
-    get: operations['getItem'];
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** 物品の詳細を取得します。 */
+    get: operations['getItemDetail'];
+    put?: never;
+    post?: never;
     /** 物品を削除します。 */
     delete: operations['deleteItem'];
-    /** 物品の情報を変更します。 */
-    patch: operations['editItem'];
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-      };
-    };
+    options?: never;
+    head?: never;
+    /** 物品の情報を更新します。 */
+    patch: operations['patchItem'];
+    trace?: never;
   };
   '/items/{itemId}/comments': {
-    /** コメントを新規作成します。 */
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** 物品にコメントを投稿します。 */
     post: operations['postComment'];
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-      };
-    };
-  };
-  '/items/{itemId}/owners': {
-    /**
-     * 物品の所有者を追加します。
-     * @description 他者の所有権を操作する場合は権限が必要です。
-     */
-    post: operations['postItemOwners'];
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-      };
-    };
-  };
-  '/items/{itemId}/owners/{ownershipId}': {
-    /**
-     * 物品の所有者を削除します
-     * @description 他者の所有権を操作する場合は権限が必要です。
-     */
-    delete: operations['deleteItemOwners'];
-    /**
-     * 物品の所有者を編集します。(所有者と管理者のみ)
-     * @description 他者の所有権を操作する場合は権限が必要です。
-     */
-    patch: operations['editItemOwners'];
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-        ownershipId: components['parameters']['ownershipIdInPath'];
-      };
-    };
-  };
-  '/items/{itemId}/borrowing/equipment': {
-    /** 備品を借ります。 */
-    post: operations['postBorrowEquipment'];
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-      };
-    };
-  };
-  '/items/{itemId}/borrowing/equipment/return': {
-    /** 備品を返します。 */
-    post: operations['postBorrowEquipmentReturn'];
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-      };
-    };
-  };
-  '/items/{itemId}/owners/{ownershipId}/borrowings': {
-    /** 個人所有物を「借りたい」と意見表明します。 */
-    post: operations['postBorrow'];
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-        ownershipId: components['parameters']['ownershipIdInPath'];
-      };
-    };
-  };
-  '/items/{itemId}/owners/{ownershipId}/borrowings/{borrowingId}': {
-    /** 個人所有物を借りたいという要望を取得します。 (○○日に借りたい、○○日に返す予定、など) */
-    get: operations['getBorrowingById'];
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-        ownershipId: components['parameters']['ownershipIdInPath'];
-        borrowingId: components['parameters']['borrowingIdInPath'];
-      };
-    };
-  };
-  '/items/{itemId}/owners/{ownershipId}/borrowings/{borrowingId}/reply': {
-    /** 個人所有物を○○日まで借りたいという要望に対して返答します。 */
-    post: operations['postBorrowReply'];
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-        ownershipId: components['parameters']['ownershipIdInPath'];
-        borrowingId: components['parameters']['borrowingIdInPath'];
-      };
-    };
-  };
-  '/items/{itemId}/owners/{ownershipId}/borrowings/{borrowingId}/return': {
-    /** 個人所有物を返します。 */
-    post: operations['postReturn'];
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-        ownershipId: components['parameters']['ownershipIdInPath'];
-        borrowingId: components['parameters']['borrowingIdInPath'];
-      };
-    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/items/{itemId}/likes': {
-    /**
-     * 物品にいいねをつけます。
-     * @description すでにいいねしている状態の場合、エラー(400)を返します。
-     */
-    post: operations['addLike'];
-    /**
-     * 物品のいいねを取り消します。
-     * @description すでに所有済み状態の場合、エラー(400)を返します。
-     */
-    delete: operations['removeLike'];
     parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-      };
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
+    get?: never;
+    put?: never;
+    /** 物品にいいねをします。 */
+    post: operations['postLike'];
+    /** 物品のいいねを解除します。 */
+    delete: operations['deleteLike'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/items/{itemId}/ownerships': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** 物品の所有者を登録します。 */
+    post: operations['postOwnership'];
+    /** 物品の所有者を削除します。 */
+    delete: operations['deleteOwnership'];
+    options?: never;
+    head?: never;
+    /** 物品の所有者情報を更新します。 */
+    patch: operations['patchOwnership'];
+    trace?: never;
+  };
+  '/transactions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** 物品の貸出履歴を取得します。 */
+    get: operations['getTransactions'];
+    put?: never;
+    /** 物品を借ります（貸出申請が必要ないもの） */
+    post: operations['postBorrow'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/transaction-requests': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** 物品の貸出申請を取得します。 */
+    get: operations['getBorrowRequests'];
+    put?: never;
+    /** 物品を借りる申請をします（貸出申請が必要なもの） */
+    post: operations['postBorrowRequest'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/transaction-requests/{requestId}/approve': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** 物品の貸出申請を承認します。 */
+    post: operations['postBorrowRequestApprove'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/transaction-requests/{requestId}/reject': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** 物品の貸出申請を拒否します。 */
+    post: operations['postBorrowRequestReject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/transaction-requests/{requestId}/cancel': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** 物品の貸出申請をキャンセルします。 */
+    post: operations['postBorrowRequestCancel'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/transactions/{transactionId}/return': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** 物品を返却します。 */
+    post: operations['postReturn'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/files': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
     /** 画像ファイルをアップロードします。 */
     post: operations['postFile'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/files/{fileId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description ファイルID */
+        fileId: string;
+      };
+      cookie?: never;
+    };
     /** 画像ファイルをダウンロードします。 */
     get: operations['getFile'];
-    parameters: {
-      path: {
-        fileId: components['parameters']['fileIdInPath'];
-      };
-    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
 }
-
 export type webhooks = Record<string, never>;
-
 export interface components {
   schemas: {
-    /**
-     * isBook
-     * @description アイテム種別
-     * 0: 本でない
-     * 1: 本
-     * @enum {integer}
-     */
-    isBook: 0 | 1;
-    /**
-     * isEquipment
-     * @description アイテム種別
-     * 0: 個人所有
-     * 1: 備品
-     * @enum {integer}
-     */
-    isEquipment: 0 | 1;
-    itemPosted: {
+    item: {
       /** @example 1 */
       id: number;
       /** @example 小説 天気の子 */
       name: string;
-      /** @example 0 */
-      isTrapItem: components['schemas']['isEquipment'];
-      /** @example 1 */
-      isBook: components['schemas']['isBook'];
-      /** @example 100 */
-      count?: number;
-      /** @example 9784041026403 */
-      code?: string;
-      tags?: string[];
       /** @example 高校1年の夏、帆高（ほだか）は離島から家出し、東京にやってきた。連日降り続ける雨の中、雑踏ひしめく都会の片隅で、帆高は不思議な能力を持つ少女・陽菜（ひな）に出会う。「ねぇ、今から晴れるよ」。それは祈るだけで、空を晴れに出来る力だった――。天候の調和が狂っていく時代に、運命に翻弄される少年と少女が自らの生き方を「選択」する物語。長編アニメーション映画『天気の子』の、新海誠監督自身が執筆した原作小説。 */
       description: string;
       /**
@@ -208,65 +253,11 @@ export interface components {
        */
       imgUrl: string;
       /**
-       * Format: date-time
-       * @example 2019-07-28T22:00:00Z
+       * @description 明示的に指定したときのみ付ける
+       * @example 9784041026403
        */
-      createdAt: string;
-      /**
-       * Format: date-time
-       * @example 2019-07-28T22:00:00Z
-       */
-      updatedAt: string;
-      /**
-       * Format: date-time
-       * @example 2019-07-28T22:00:00Z
-       */
-      deletedAt: string | null;
-    };
-    item: components['schemas']['itemPosted'] &
-      ({
-        tags: readonly components['schemas']['tag'][];
-        comments: readonly components['schemas']['comment'][];
-      } & OneOf<
-        [
-          {
-            count: number;
-            countMax: number;
-          },
-          {
-            ownerships: components['schemas']['ownership'][];
-          },
-        ]
-      >);
-    itemSummary: components['schemas']['item'] & {
-      /** @example 1 */
-      likeCounts: number;
-      /** @example true */
-      isLiked: boolean;
-    };
-    itemDetail: components['schemas']['item'] &
-      ({
-        likesByUsers?: readonly string[];
-      } & OneOf<
-        [
-          {
-            transactionsEquipment: components['schemas']['transactionEquipment'][];
-          },
-          {
-            transactions: components['schemas']['transaction'][];
-          },
-        ]
-      >);
-    comment: {
-      /** @example 1 */
-      id: number;
-      /** @example 1 */
-      itemId: number;
-      item: components['schemas']['itemSummary'];
-      /** @example s9 */
-      userId: string;
-      /** @example 小説版は夏美の心理描写がよく描かれていて、映画版を補完するものになっている。あとがきと解説だけでも読む価値はあると思います。 */
-      text: string;
+      isbn?: string;
+      tags?: string[];
       /**
        * Format: date-time
        * @example 2019-07-28T22:00:00Z
@@ -283,234 +274,207 @@ export interface components {
        */
       deletedAt: string | null;
     };
-    postComment: {
-      /** @example 小説版は夏美の心理描写がよく描かれていて、映画版を補完するものになっている。あとがきと解説だけでも読む価値はあると思います。 */
-      text: string;
+    itemPostRequest: {
+      /** @example 小説 天気の子 */
+      name: string;
+      /** @example 高校1年の夏、帆高（ほだか）は離島から家出し、東京にやってきた。連日降り続ける雨の中、雑踏ひしめく都会の片隅で、帆高は不思議な能力を持つ少女・陽菜（ひな）に出会う。「ねぇ、今から晴れるよ」。それは祈るだけで、空を晴れに出来る力だった――。天候の調和が狂っていく時代に、運命に翻弄される少年と少女が自らの生き方を「選択」する物語。長編アニメーション映画『天気の子』の、新海誠監督自身が執筆した原作小説。 */
+      description: string;
+      /**
+       * @default
+       * @example https://cover.openbd.jp/9784041026403.jpg
+       */
+      imgUrl: string;
+      /**
+       * @description 明示的に指定したときのみ付ける
+       * @example 9784041026403
+       */
+      isbn?: string;
+      tags?: string[];
     };
-    transaction: {
-      /** @example 1 */
-      id: number;
-      /** @example 1 */
-      ownershipId: number;
-      /** @example s9 */
-      userId: string;
-      /**
-       * @description 0=リクエスト済み、1=貸し出し中、2=返却済み、3=貸し出し拒否
-       * @example 1
-       */
-      status: number;
-      /** @example 読みたかったから。 */
-      purpose?: string;
-      /** @example 2/17に部室でお貸しします */
-      message: string;
-      /** @example ずっと読みたかったんですよね。ありがとう！ */
-      returnMessage: string;
-      /**
-       * Format: date
-       * @example 2024-02-16
-       */
-      due_date: string;
-      /**
-       * Format: date
-       * @example 2024-02-16
-       */
-      checkout_date: string;
-      /**
-       * Format: date
-       * @example 2024-02-16
-       */
-      return_date: string;
-      /**
-       * Format: date-time
-       * @example 2019-07-28T22:00:00Z
-       */
-      createdAt: string;
-      /**
-       * Format: date-time
-       * @example 2019-07-28T22:00:00Z
-       */
-      updatedAt: string;
-      /**
-       * Format: date-time
-       * @example 2019-07-28T22:00:00Z
-       */
-      deletedAt: string | null;
-    };
-    transactionEquipment: {
-      /** @example 1 */
-      id: number;
-      /** @example 1 */
-      itemId?: number;
-      /** @example s9 */
-      userId: string;
-      /**
-       * @description 0=リクエスト済み、1=貸し出し中、2=返却済み、3=貸し出し拒否
-       * @example 1
-       */
-      status: number;
-      /** @example 読みたかったから。 */
-      purpose?: string;
-      /**
-       * Format: date
-       * @example 2024-02-16
-       */
-      due_date: string;
-      /**
-       * Format: date
-       * @example 2024-02-16
-       */
-      return_date: string;
-      /**
-       * Format: date-time
-       * @example 2019-07-28T22:00:00Z
-       */
-      createdAt: string;
-      /**
-       * Format: date-time
-       * @example 2019-07-28T22:00:00Z
-       */
-      updatedAt: string;
-      /**
-       * Format: date-time
-       * @example 2019-07-28T22:00:00Z
-       */
-      deletedAt: string | null;
-    };
-    borrowRequest: {
-      /** @example 読みたかったから。 */
-      propose?: string;
-      /**
-       * Format: date
-       * @example 2024-02-16
-       */
-      dueDate: string;
-      /** @example true */
-      borrowInClubRoom: boolean;
-    };
-    borrowRequestEquipment: {
-      /** @example 読みたかったから。 */
-      propose?: string;
-      /** @example 1 */
-      count?: number;
-      /**
-       * Format: date
-       * @example 2024-02-16
-       */
-      dueDate: string;
-      /** @example true */
-      borrowInClubRoom: boolean;
-    };
-    borrowing: {
-      /** @example 1 */
-      id: number;
-      /** @example 読みたかったから。 */
-      propose?: string;
-      /**
-       * Format: date
-       * @example 2024-02-16
-       */
-      dueDate: string;
-      /** @example true */
-      borrowInClubRoom: boolean;
-    };
-    borrowReply: {
-      /** @example true */
-      answer: boolean;
-      /** @example 2/20に部室に置きます */
-      comment: string;
-    };
-    borrowReturn: {
-      /** @example ありがとうございました。面白かったです */
-      text: string;
+    itemDetail: components['schemas']['item'] & {
+      ownerships?: components['schemas']['ownership'][];
+      comments?: components['schemas']['comment'][];
+      likes?: components['schemas']['like'][];
     };
     ownership: {
       /** @example 1 */
-      id: number;
+      itemId?: number;
+      /**
+       * @example user
+       * @enum {string}
+       */
+      ownerKind?: 'user' | 'group';
+      /** @example kavos */
+      ownerId?: string;
       /** @example 1 */
-      itemId: number;
-      /** @example s9 */
-      userId: string;
-      /** @example true */
-      rentalable: boolean;
-      /** @example おもしろいのでぜひ読んでください */
-      memo: string;
+      quantity?: number;
+      /**
+       * @description immediate: 申請なしで貸出可能, approval_required: 貸出申請が必要, disable: 貸出不可
+       * @example approval_required
+       * @enum {string}
+       */
+      policy?: 'immediate' | 'approval_required' | 'disable';
+      /** @example 私が読んでいたら貸せません */
+      description?: string;
     };
-    postOwnership: {
-      /** @example s9 */
-      userId: string;
-      /** @example true */
-      rentalable: boolean;
-      /** @example 読んでください */
-      memo: string;
-    };
-    tag: {
-      /** @example 小説 */
-      name: string;
-    };
-    owner: {
+    transaction: {
+      /**
+       * Format: uuid
+       * @example 123e4567-e89b-12d3-a456-426614174000
+       */
+      id?: string;
       /** @example 1 */
-      id: number;
+      itemId?: number;
+      /**
+       * @example user
+       * @enum {string}
+       */
+      ownerKind?: 'user' | 'group';
+      /** @example kavos */
+      ownerId?: string;
+      /** @example kavos */
+      borrowerId?: string;
       /** @example 1 */
-      ownerId: number;
-      /** @example s9 */
-      userId: string;
-      /** @example true */
-      rentalable: boolean;
-      /** @example 1 */
-      count: number;
+      quantity?: number;
+      /** @example 読書 */
+      purpose?: string;
+      /**
+       * @example borrowed
+       * @enum {string}
+       */
+      status?: 'borrowed' | 'returned';
       /**
        * Format: date-time
        * @example 2019-07-28T22:00:00Z
        */
-      createdAt: string;
+      dueAt?: string;
+      /** @example true */
+      borrowInClubRoom?: boolean;
       /**
        * Format: date-time
        * @example 2019-07-28T22:00:00Z
        */
-      updatedAt: string;
+      checkedOutAt?: string;
       /**
        * Format: date-time
        * @example 2019-07-28T22:00:00Z
        */
-      deletedAt: string;
+      returnedAt?: string;
+      /** @example ありがとうございました */
+      returnMessage?: string;
+    };
+    transactionRequest: {
+      /**
+       * Format: uuid
+       * @example 123e4567-e89b-12d3-a456-426614174000
+       */
+      id?: string;
+      /** @example 1 */
+      itemId?: number;
+      /**
+       * @example user
+       * @enum {string}
+       */
+      ownerKind?: 'user' | 'group';
+      /** @example kavos */
+      ownerId?: string;
+      /** @example kavos */
+      borrowerId?: string;
+      /** @example 1 */
+      quantity?: number;
+      /** @example 読書 */
+      purpose?: string;
+      /**
+       * Format: date-time
+       * @example 2019-07-28T22:00:00Z
+       */
+      dueAt?: string;
+      /**
+       * @example pending
+       * @enum {string}
+       */
+      status?: 'pending' | 'approved' | 'rejected' | 'cancelled';
+      /** @example true */
+      borrowInClubRoom?: boolean;
+      /** @example 明日部室に持っていきます */
+      replyMessage?: string;
+    };
+    comment: {
+      /** @example 1 */
+      id?: number;
+      /** @example 1 */
+      itemId?: number;
+      /** @example kavos */
+      userId?: string;
+      /** @example 面白い本でした！ */
+      content?: string;
+      /**
+       * Format: date-time
+       * @example 2019-07-28T22:00:00Z
+       */
+      createdAt?: string;
+      /**
+       * Format: date-time
+       * @example 2019-07-28T22:00:00Z
+       */
+      updatedAt?: string;
+      /**
+       * Format: date-time
+       * @example 2019-07-28T22:00:00Z
+       */
+      deletedAt?: string | null;
+    };
+    like: {
+      /** @example 1 */
+      itemId?: number;
+      /** @example kavos */
+      userId?: string;
+    };
+    borrowRequest: {
+      /** @example 1 */
+      itemId?: number;
+      /**
+       * @example user
+       * @enum {string}
+       */
+      ownerKind?: 'user' | 'group';
+      /** @example kavos */
+      ownerId?: string;
+      /** @example kavos */
+      borrowerId?: string;
+      /** @example 1 */
+      quantity?: number;
+      /** @example 読書 */
+      purpose?: string;
+      /**
+       * Format: date-time
+       * @example 2019-07-28T22:00:00Z
+       */
+      dueAt?: string;
+      /**
+       * @default false
+       * @example true
+       */
+      borrowInClubRoom: boolean;
     };
     file: {
       /**
-       * @description ファイルID
-       * @example 1
+       * Format: uuid
+       * @example 123e4567-e89b-12d3-a456-426614174000
        */
-      id: number;
-      /**
-       * @description ファイルURL
-       * @example /api/files/1
-       */
-      url: string;
+      id?: string;
+      /** @example https://booq-v3.trap.jp/files/123e4567-e89b-12d3-a456-426614174000 */
+      url?: string;
     };
   };
   responses: never;
-  parameters: {
-    /** @description アイテムID */
-    itemIdInPath: number;
-    /** @description 所有権ID */
-    ownershipIdInPath: number;
-    /** @description 所有権ID */
-    borrowingIdInPath: number;
-    /** @description ファイルID */
-    fileIdInPath: number;
-    /** @description tagID */
-    tagIdInPath: number;
-  };
+  parameters: never;
   requestBodies: never;
   headers: never;
   pathItems: never;
 }
-
 export type $defs = Record<string, never>;
-
-export type external = Record<string, never>;
-
 export interface operations {
-  /** 物品の一覧を取得します。 */
   getItems: {
     parameters: {
       query?: {
@@ -531,298 +495,473 @@ export interface operations {
         /** @description 何の要素でソートするか */
         sortby?: string;
       };
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
+    requestBody?: never;
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
-          'application/json': components['schemas']['itemSummary'][];
+          'application/json': components['schemas']['item'][];
         };
       };
-      /** @description リクエストが不正です */
+      /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品を新しく登録します。 */
   postItem: {
-    requestBody: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: {
       content: {
-        'application/json': components['schemas']['itemPosted'][];
+        'application/json': components['schemas']['itemPostRequest'];
       };
     };
     responses: {
-      /** @description Created */
-      201: {
-        content: {
-          'application/json': components['schemas']['itemPosted'];
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
         };
-      };
-      /** @description リクエストボディが不正です。 */
-      400: {
-        content: never;
-      };
-      /** @description 権限がありません */
-      403: {
-        content: never;
-      };
-    };
-  };
-  /** 物品の詳細情報を取得します。 */
-  getItem: {
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        content: {
-          'application/json': components['schemas']['itemDetail'];
-        };
-      };
-      /** @description アイテムが存在しません */
-      404: {
-        content: never;
-      };
-    };
-  };
-  /** 物品を削除します。 */
-  deleteItem: {
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        content: never;
-      };
-      /** @description アイテムが存在しません */
-      404: {
-        content: never;
-      };
-    };
-  };
-  /** 物品の情報を変更します。 */
-  editItem: {
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-      };
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['itemPosted'];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
         content: {
           'application/json': components['schemas']['item'];
         };
       };
-      /** @description リクエストボディが不正です。 */
+      /** @description リクエストが不正です。 */
       400: {
-        content: never;
-      };
-      /** @description アイテムが存在しません */
-      404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** コメントを新規作成します。 */
-  postComment: {
+  getItemDetail: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
-        itemId: components['parameters']['itemIdInPath'];
+        /** @description 物品ID */
+        itemId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['itemDetail'];
+        };
+      };
+      /** @description リクエストが不正です。 */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 指定された物品は存在しません。 */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
-    requestBody: {
+  };
+  deleteItem: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description 物品ID */
+        itemId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description リクエストが不正です。 */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 指定された物品は存在しません。 */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  patchItem: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description 物品ID */
+        itemId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: {
       content: {
-        'application/json': components['schemas']['postComment'];
+        'application/json': components['schemas']['itemPostRequest'];
       };
     };
     responses: {
-      /** @description Created */
-      201: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['item'];
+        };
+      };
+      /** @description リクエストが不正です。 */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 指定された物品は存在しません。 */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  postComment: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description 物品ID */
+        itemId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        'application/json': components['schemas']['comment'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['comment'];
         };
       };
-      /** @description リクエストボディが不正です。 */
+      /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
-      /** @description アイテムが存在しません */
+      /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /**
-   * 物品の所有者を追加します。
-   * @description 他者の所有権を操作する場合は権限が必要です。
-   */
-  postItemOwners: {
+  postLike: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
-        itemId: components['parameters']['itemIdInPath'];
+        /** @description 物品ID */
+        itemId: number;
       };
+      cookie?: never;
     };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['postOwnership'];
-      };
-    };
+    requestBody?: never;
     responses: {
-      /** @description Created */
-      201: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
-          'application/json': components['schemas']['ownership'];
+          'application/json': components['schemas']['like'];
         };
       };
-      /** @description 権限がありません。 */
-      403: {
-        content: never;
+      /** @description リクエストが不正です。 */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
-      /** @description アイテムが存在しません */
+      /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /**
-   * 物品の所有者を削除します
-   * @description 他者の所有権を操作する場合は権限が必要です。
-   */
-  deleteItemOwners: {
+  deleteLike: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
-        itemId: components['parameters']['itemIdInPath'];
-        ownershipId: components['parameters']['ownershipIdInPath'];
+        /** @description 物品ID */
+        itemId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description リクエストが不正です。 */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 指定された物品は存在しません。 */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  postOwnership: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description 物品ID */
+        itemId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        'application/json': components['schemas']['ownership'];
       };
     };
     responses: {
       /** @description OK */
       200: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ownership'];
+        };
       };
-      /** @description 権限がありません。 */
+      /** @description リクエストが不正です。 */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 操作する権限がありません。 */
       403: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
-      /** @description アイテムが存在しません */
+      /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /**
-   * 物品の所有者を編集します。(所有者と管理者のみ)
-   * @description 他者の所有権を操作する場合は権限が必要です。
-   */
-  editItemOwners: {
+  deleteOwnership: {
     parameters: {
+      query: {
+        /** @description 所有者の種類(user or group) */
+        ownerKind: string;
+        /** @description 所有者のID */
+        ownerId: string;
+      };
+      header?: never;
       path: {
-        itemId: components['parameters']['itemIdInPath'];
-        ownershipId: components['parameters']['ownershipIdInPath'];
+        /** @description 物品ID */
+        itemId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description リクエストが不正です。 */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 操作する権限がありません。 */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 指定された物品は存在しません。 */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
-    requestBody: {
+  };
+  patchOwnership: {
+    parameters: {
+      query: {
+        /** @description 所有者の種類(user or group) */
+        ownerKind: string;
+        /** @description 所有者のID */
+        ownerId: string;
+      };
+      header?: never;
+      path: {
+        /** @description 物品ID */
+        itemId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: {
       content: {
-        'application/json': components['schemas']['postOwnership'];
+        'application/json': components['schemas']['ownership'];
       };
     };
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['ownership'];
         };
       };
-      /** @description 権限がありません。 */
+      /** @description リクエストが不正です。 */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 操作する権限がありません。 */
       403: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
-      /** @description アイテムが存在しません */
+      /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 備品を借ります。 */
-  postBorrowEquipment: {
+  getTransactions: {
     parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
+      query?: {
+        /** @description 指定した物品の貸出履歴を取得します。 */
+        itemId?: number;
       };
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['borrowRequestEquipment'];
-      };
-    };
+    requestBody?: never;
     responses: {
-      /** @description Created */
-      201: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
-          'application/json': components['schemas']['borrowRequestEquipment'];
+          'application/json': components['schemas']['transaction'][];
         };
       };
-      /** @description リクエストボディが不正です。 */
+      /** @description リクエストが不正です。 */
       400: {
-        content: never;
-      };
-      /** @description アイテムが存在しません */
-      404: {
-        content: never;
-      };
-    };
-  };
-  /** 備品を返します。 */
-  postBorrowEquipmentReturn: {
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-      };
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['borrowReturn'];
-      };
-    };
-    responses: {
-      /** @description Created */
-      201: {
-        content: {
-          'application/json': components['schemas']['borrowReturn'];
+        headers: {
+          [name: string]: unknown;
         };
-      };
-      /** @description リクエストボディが不正です。 */
-      400: {
-        content: never;
-      };
-      /** @description アイテムが存在しません */
-      404: {
-        content: never;
+        content?: never;
       };
     };
   };
-  /** 個人所有物を「借りたい」と意見表明します。 */
   postBorrow: {
     parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-        ownershipId: components['parameters']['ownershipIdInPath'];
-      };
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    requestBody: {
+    requestBody?: {
       content: {
         'application/json': components['schemas']['borrowRequest'];
       };
@@ -830,158 +969,321 @@ export interface operations {
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
-          'application/json': components['schemas']['borrowRequest'];
+          'application/json': components['schemas']['transaction'];
         };
       };
-      /** @description リクエストボディが不正です。 */
+      /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
-      /** @description アイテムが存在しません */
+      /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 貸出申請が必要な物品です。 */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 個人所有物を借りたいという要望を取得します。 (○○日に借りたい、○○日に返す予定、など) */
-  getBorrowingById: {
+  getBorrowRequests: {
     parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-        ownershipId: components['parameters']['ownershipIdInPath'];
-        borrowingId: components['parameters']['borrowingIdInPath'];
+      query?: {
+        /** @description 指定した物品の貸出申請履歴を取得します。 */
+        itemId?: number;
+        /** @description 指定した所有者の種類(user or group)の貸出申請履歴を取得します。 */
+        ownerKind?: string;
+        /** @description 指定した所有者のIDの貸出申請履歴を取得します。 */
+        ownerId?: string;
+        /** @description 指定した借り手のIDの貸出申請履歴を取得します。 */
+        borrowerId?: string;
+        /** @description 指定したステータスの貸出申請履歴を取得します。 */
+        status?: string;
       };
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
+    requestBody?: never;
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
-          'application/json': components['schemas']['borrowing'];
+          'application/json': components['schemas']['transactionRequest'][];
         };
       };
-      /** @description リクエストボディが不正です。 */
+      /** @description リクエストが不正です。 */
       400: {
-        content: never;
-      };
-      /** @description アイテムが存在しません */
-      404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 個人所有物を○○日まで借りたいという要望に対して返答します。 */
-  postBorrowReply: {
+  postBorrowRequest: {
     parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-        ownershipId: components['parameters']['ownershipIdInPath'];
-        borrowingId: components['parameters']['borrowingIdInPath'];
-      };
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    requestBody: {
+    requestBody?: {
       content: {
-        'application/json': components['schemas']['borrowReply'];
+        'application/json': components['schemas']['borrowRequest'];
       };
     };
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
-          'application/json': components['schemas']['borrowReply'];
+          'application/json': components['schemas']['transactionRequest'];
         };
       };
-      /** @description リクエストボディが不正です。 */
+      /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
-      /** @description アイテムが存在しません */
+      /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 貸出申請が不要な物品です。 */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 個人所有物を返します。 */
+  postBorrowRequestApprove: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description 貸出申請ID */
+        requestId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        'application/json': {
+          /** @example 明日部室に持っていきます */
+          replyMessage?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['transaction'];
+        };
+      };
+      /** @description リクエストが不正です。 */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 操作する権限がありません。 */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 指定された貸出申請は存在しません。 */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  postBorrowRequestReject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description 貸出申請ID */
+        requestId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        'application/json': {
+          /** @example いま私が読んでます */
+          replyMessage?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['transactionRequest'];
+        };
+      };
+      /** @description リクエストが不正です。 */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 操作する権限がありません。 */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 指定された貸出申請は存在しません。 */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  postBorrowRequestCancel: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description 貸出申請ID */
+        requestId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description リクエストが不正です。 */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 操作する権限がありません。 */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 指定された貸出申請は存在しません。 */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
   postReturn: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
-        itemId: components['parameters']['itemIdInPath'];
-        ownershipId: components['parameters']['ownershipIdInPath'];
-        borrowingId: components['parameters']['borrowingIdInPath'];
+        /** @description 貸出ID */
+        transactionId: string;
       };
+      cookie?: never;
     };
-    requestBody: {
+    requestBody?: {
       content: {
-        'application/json': components['schemas']['borrowReturn'];
+        'application/json': {
+          /** @example ありがとうございました */
+          returnMessage?: string;
+        };
       };
     };
     responses: {
       /** @description OK */
       200: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['transaction'];
+        };
       };
-      /** @description リクエストボディが不正です。 */
+      /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
-      /** @description アイテムが存在しません */
+      /** @description 操作する権限がありません。 */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description 指定された貸出は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /**
-   * 物品にいいねをつけます。
-   * @description すでにいいねしている状態の場合、エラー(400)を返します。
-   */
-  addLike: {
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-      };
-    };
-    responses: {
-      /** @description 正常にいいねしました */
-      201: {
-        content: never;
-      };
-      /** @description 不正なリクエストです */
-      400: {
-        content: never;
-      };
-      /** @description 指定されたアイテムが存在しません */
-      404: {
-        content: never;
-      };
-    };
-  };
-  /**
-   * 物品のいいねを取り消します。
-   * @description すでに所有済み状態の場合、エラー(400)を返します。
-   */
-  removeLike: {
-    parameters: {
-      path: {
-        itemId: components['parameters']['itemIdInPath'];
-      };
-    };
-    responses: {
-      /** @description 正常に削除しました */
-      200: {
-        content: never;
-      };
-      /** @description 不正なリクエストです */
-      400: {
-        content: never;
-      };
-      /** @description 指定されたアイテムが存在しません */
-      404: {
-        content: never;
-      };
-    };
-  };
-  /** 画像ファイルをアップロードします。 */
   postFile: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
     requestBody: {
       content: {
         'multipart/form-data': {
@@ -996,33 +1298,63 @@ export interface operations {
     responses: {
       /** @description OK */
       201: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['file'];
         };
       };
       /** @description 不正なリクエストです。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description ファイル保存機能が無効です。 */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 画像ファイルをダウンロードします。 */
   getFile: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
-        fileId: components['parameters']['fileIdInPath'];
+        /** @description ファイルID */
+        fileId: string;
       };
+      cookie?: never;
     };
+    requestBody?: never;
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'image/jpeg': string;
         };
       };
       /** @description ファイルが存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description ファイル保存機能が無効です。 */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 import ChipCard from '@/shared/components/ChipCard.vue';
-import { getItem } from '@/apis/client';
+import { getItemDetail } from '@/apis/client';
 import { useRoute, useRouter } from 'vue-router';
 import returnImg from '/return-check.png';
 import returnOkImg from '/return-ok.png';
@@ -16,7 +16,7 @@ const itemId = Number(route.params['itemId']);
 
 let productTitle: string;
 try {
-  const { data } = await getItem({ itemId });
+  const { data } = await getItemDetail({ itemId });
   productTitle = data.name;
 } catch {
   // TODO: バックエンド接続後に削除
