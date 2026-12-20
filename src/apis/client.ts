@@ -2,8 +2,29 @@ import { Fetcher } from 'openapi-typescript-fetch';
 
 import type { paths, components } from './openapi';
 
+/**
+ * openapi-typescript v7 の生成型を openapi-typescript-fetch で扱える形に変換する。
+ *
+ * v7 は使わないパラメーターも `query?: never` / `requestBody?: never` のように
+ * 出力する。openapi-typescript-fetch は引数の型を `path & query & body` の交差型で
+ * 作るため、`never` が混ざると引数全体が `never` になり呼び出せなくなる。
+ * そこで値が `never` (省略可能なら `undefined` のみ) のキーを取り除く。
+ */
+type IsNeverValue<T> = [Exclude<T, undefined>] extends [never] ? true : false;
+type OmitNever<T> = {
+  [K in keyof T as IsNeverValue<T[K]> extends true ? never : K]: T[K];
+};
+type FixOperation<Op> = Op extends { parameters: infer P }
+  ? OmitNever<Omit<Op, 'parameters'> & { parameters: OmitNever<P> }>
+  : Op;
+type FixPaths<P> = {
+  [Path in keyof P]: {
+    [M in keyof OmitNever<P[Path]>]: FixOperation<P[Path][M]>;
+  };
+};
+
 // declare fetcher for paths
-const fetcher = Fetcher.for<paths>();
+const fetcher = Fetcher.for<FixPaths<paths>>();
 
 fetcher.configure({
   baseUrl: '/api',

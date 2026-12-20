@@ -5,83 +5,239 @@
 
 export interface paths {
   '/items': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
     /** 物品の一覧を取得します。 */
     get: operations['getItems'];
+    put?: never;
     /** 物品を登録します。 */
     post: operations['postItem'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/items/{itemId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
     /** 物品の詳細を取得します。 */
     get: operations['getItemDetail'];
+    put?: never;
+    post?: never;
     /** 物品を削除します。 */
     delete: operations['deleteItem'];
+    options?: never;
+    head?: never;
     /** 物品の情報を更新します。 */
     patch: operations['patchItem'];
+    trace?: never;
   };
   '/items/{itemId}/comments': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
     /** 物品にコメントを投稿します。 */
     post: operations['postComment'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/items/{itemId}/likes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
     /** 物品にいいねをします。 */
     post: operations['postLike'];
     /** 物品のいいねを解除します。 */
     delete: operations['deleteLike'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/items/{itemId}/ownerships': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
     /** 物品の所有者を登録します。 */
     post: operations['postOwnership'];
     /** 物品の所有者を削除します。 */
     delete: operations['deleteOwnership'];
+    options?: never;
+    head?: never;
     /** 物品の所有者情報を更新します。 */
     patch: operations['patchOwnership'];
+    trace?: never;
   };
   '/transactions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
     /** 物品の貸出履歴を取得します。 */
     get: operations['getTransactions'];
+    put?: never;
     /** 物品を借ります（貸出申請が必要ないもの） */
     post: operations['postBorrow'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/transaction-requests': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
     /** 物品の貸出申請を取得します。 */
     get: operations['getBorrowRequests'];
+    put?: never;
     /** 物品を借りる申請をします（貸出申請が必要なもの） */
     post: operations['postBorrowRequest'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/transaction-requests/{requestId}/approve': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
     /** 物品の貸出申請を承認します。 */
     post: operations['postBorrowRequestApprove'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/transaction-requests/{requestId}/reject': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
     /** 物品の貸出申請を拒否します。 */
     post: operations['postBorrowRequestReject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/transaction-requests/{requestId}/cancel': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
     /** 物品の貸出申請をキャンセルします。 */
     post: operations['postBorrowRequestCancel'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/transactions/{transactionId}/return': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
     /** 物品を返却します。 */
     post: operations['postReturn'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/files': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
     /** 画像ファイルをアップロードします。 */
     post: operations['postFile'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
   '/files/{fileId}': {
-    /** 画像ファイルをダウンロードします。 */
-    get: operations['getFile'];
     parameters: {
+      query?: never;
+      header?: never;
       path: {
         /** @description ファイルID */
         fileId: string;
       };
+      cookie?: never;
     };
+    /** 画像ファイルをダウンロードします。 */
+    get: operations['getFile'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
   };
 }
-
 export type webhooks = Record<string, never>;
-
 export interface components {
   schemas: {
     item: {
@@ -299,7 +455,7 @@ export interface components {
        * @default false
        * @example true
        */
-      borrowInClubRoom?: boolean;
+      borrowInClubRoom: boolean;
     };
     file: {
       /**
@@ -317,13 +473,8 @@ export interface components {
   headers: never;
   pathItems: never;
 }
-
 export type $defs = Record<string, never>;
-
-export type external = Record<string, never>;
-
 export interface operations {
-  /** 物品の一覧を取得します。 */
   getItems: {
     parameters: {
       query?: {
@@ -344,22 +495,37 @@ export interface operations {
         /** @description 何の要素でソートするか */
         sortby?: string;
       };
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
+    requestBody?: never;
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['item'][];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品を登録します。 */
   postItem: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
     requestBody?: {
       content: {
         'application/json': components['schemas']['itemPostRequest'];
@@ -368,71 +534,103 @@ export interface operations {
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['item'];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品の詳細を取得します。 */
   getItemDetail: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
         /** @description 物品ID */
         itemId: number;
       };
+      cookie?: never;
     };
+    requestBody?: never;
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['itemDetail'];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品を削除します。 */
   deleteItem: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
         /** @description 物品ID */
         itemId: number;
       };
+      cookie?: never;
     };
+    requestBody?: never;
     responses: {
       /** @description OK */
       200: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品の情報を更新します。 */
   patchItem: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
         /** @description 物品ID */
         itemId: number;
       };
+      cookie?: never;
     };
     requestBody?: {
       content: {
@@ -442,27 +640,38 @@ export interface operations {
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['item'];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品にコメントを投稿します。 */
   postComment: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
         /** @description 物品ID */
         itemId: number;
       };
+      cookie?: never;
     };
     requestBody?: {
       content: {
@@ -472,75 +681,110 @@ export interface operations {
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['comment'];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品にいいねをします。 */
   postLike: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
         /** @description 物品ID */
         itemId: number;
       };
+      cookie?: never;
     };
+    requestBody?: never;
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['like'];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品のいいねを解除します。 */
   deleteLike: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
         /** @description 物品ID */
         itemId: number;
       };
+      cookie?: never;
     };
+    requestBody?: never;
     responses: {
       /** @description OK */
       200: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品の所有者を登録します。 */
   postOwnership: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
         /** @description 物品ID */
         itemId: number;
       };
+      cookie?: never;
     };
     requestBody?: {
       content: {
@@ -550,25 +794,36 @@ export interface operations {
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['ownership'];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 操作する権限がありません。 */
       403: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品の所有者を削除します。 */
   deleteOwnership: {
     parameters: {
       query: {
@@ -577,31 +832,45 @@ export interface operations {
         /** @description 所有者のID */
         ownerId: string;
       };
+      header?: never;
       path: {
         /** @description 物品ID */
         itemId: number;
       };
+      cookie?: never;
     };
+    requestBody?: never;
     responses: {
       /** @description OK */
       200: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 操作する権限がありません。 */
       403: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品の所有者情報を更新します。 */
   patchOwnership: {
     parameters: {
       query: {
@@ -610,10 +879,12 @@ export interface operations {
         /** @description 所有者のID */
         ownerId: string;
       };
+      header?: never;
       path: {
         /** @description 物品ID */
         itemId: number;
       };
+      cookie?: never;
     };
     requestBody?: {
       content: {
@@ -623,47 +894,73 @@ export interface operations {
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['ownership'];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 操作する権限がありません。 */
       403: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品の貸出履歴を取得します。 */
   getTransactions: {
     parameters: {
       query?: {
         /** @description 指定した物品の貸出履歴を取得します。 */
         itemId?: number;
       };
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
+    requestBody?: never;
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['transaction'][];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品を借ります（貸出申請が必要ないもの） */
   postBorrow: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
     requestBody?: {
       content: {
         'application/json': components['schemas']['borrowRequest'];
@@ -672,25 +969,36 @@ export interface operations {
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['transaction'];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 貸出申請が必要な物品です。 */
       409: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品の貸出申請を取得します。 */
   getBorrowRequests: {
     parameters: {
       query?: {
@@ -705,22 +1013,37 @@ export interface operations {
         /** @description 指定したステータスの貸出申請履歴を取得します。 */
         status?: string;
       };
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
+    requestBody?: never;
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['transactionRequest'][];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品を借りる申請をします（貸出申請が必要なもの） */
   postBorrowRequest: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
     requestBody?: {
       content: {
         'application/json': components['schemas']['borrowRequest'];
@@ -729,31 +1052,45 @@ export interface operations {
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['transactionRequest'];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された物品は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 貸出申請が不要な物品です。 */
       409: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品の貸出申請を承認します。 */
   postBorrowRequestApprove: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
         /** @description 貸出申請ID */
         requestId: string;
       };
+      cookie?: never;
     };
     requestBody?: {
       content: {
@@ -766,31 +1103,45 @@ export interface operations {
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['transaction'];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 操作する権限がありません。 */
       403: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された貸出申請は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品の貸出申請を拒否します。 */
   postBorrowRequestReject: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
         /** @description 貸出申請ID */
         requestId: string;
       };
+      cookie?: never;
     };
     requestBody?: {
       content: {
@@ -803,58 +1154,87 @@ export interface operations {
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['transactionRequest'];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 操作する権限がありません。 */
       403: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された貸出申請は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品の貸出申請をキャンセルします。 */
   postBorrowRequestCancel: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
         /** @description 貸出申請ID */
         requestId: string;
       };
+      cookie?: never;
     };
+    requestBody?: never;
     responses: {
       /** @description OK */
       200: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 操作する権限がありません。 */
       403: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された貸出申請は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 物品を返却します。 */
   postReturn: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
         /** @description 貸出ID */
         transactionId: string;
       };
+      cookie?: never;
     };
     requestBody?: {
       content: {
@@ -867,26 +1247,43 @@ export interface operations {
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['transaction'];
         };
       };
       /** @description リクエストが不正です。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 操作する権限がありません。 */
       403: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description 指定された貸出は存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 画像ファイルをアップロードします。 */
   postFile: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
     requestBody: {
       content: {
         'multipart/form-data': {
@@ -901,42 +1298,63 @@ export interface operations {
     responses: {
       /** @description OK */
       201: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['file'];
         };
       };
       /** @description 不正なリクエストです。 */
       400: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description ファイル保存機能が無効です。 */
       503: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
-  /** 画像ファイルをダウンロードします。 */
   getFile: {
     parameters: {
+      query?: never;
+      header?: never;
       path: {
         /** @description ファイルID */
         fileId: string;
       };
+      cookie?: never;
     };
+    requestBody?: never;
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'image/jpeg': string;
         };
       };
       /** @description ファイルが存在しません。 */
       404: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description ファイル保存機能が無効です。 */
       503: {
-        content: never;
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
