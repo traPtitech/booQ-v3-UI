@@ -139,6 +139,11 @@ onMounted(async () => {
   text-decoration: none;
 }
 
+.returnLink:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-hover);
+}
+
 .message {
   margin: 16px 0;
   color: var(--color-text-dimmed);
