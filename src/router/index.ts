@@ -23,7 +23,7 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/playground',
     name: 'playground',
-    component: () => import('@/pages/Playground.vue'),
+    component: () => import('@/pages/StorybookNotice.vue'),
   },
   {
     path: '/request',
