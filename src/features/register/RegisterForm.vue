@@ -42,11 +42,14 @@ function submit() {
   <form :class="$style.layout" @submit.prevent="submit">
     <fieldset :class="$style.fields" :disabled="disabled">
       <div :class="$style.field">
-        <label :for="nameId" :class="$style.label">名前</label>
+        <label :for="nameId" :class="$style.label">
+          名前<span :class="$style.required" aria-hidden="true">*</span>
+        </label>
         <TextInput
           :id="nameId"
           :model-value="values.name"
           full-width
+          required
           placeholder="まちカドまぞく"
           @update:model-value="values.name = $event ?? ''"
         />
@@ -113,6 +116,11 @@ function submit() {
 
 .label {
   font-weight: 700;
+}
+
+.required {
+  margin-left: 4px;
+  color: var(--color-error);
 }
 
 .checkbox {
