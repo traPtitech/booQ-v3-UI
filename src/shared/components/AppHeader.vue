@@ -62,6 +62,11 @@ const userName = 'o_ER4';
   cursor: pointer;
 }
 
+.registerButton:focus-visible {
+  outline: 2px solid var(--color-border);
+  outline-offset: 2px;
+}
+
 .registerButton:hover {
   color: var(--color-primary);
   background: var(--color-primary-hover);
