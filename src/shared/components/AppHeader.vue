@@ -16,8 +16,9 @@
 import { RouterLink } from 'vue-router';
 import AppLogo from '@/shared/components/AppLogo.vue';
 import IconAvatar from '@/shared/components/IconAvatar.vue';
+import { myUserId } from '@/shared/lib/me';
 
-const userName = 'o_ER4';
+const userName = myUserId;
 </script>
 
 <style module>

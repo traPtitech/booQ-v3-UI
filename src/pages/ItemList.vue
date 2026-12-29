@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, useId } from 'vue';
 import { getItems } from '@/apis/client';
-import type { itemSummary, tag } from '@/apis/client';
+import type { Item } from '@/apis/client';
 import AppHeader from '@/shared/components/AppHeader.vue';
 import ChipCard from '@/shared/components/ChipCard.vue';
 import TextInput from '@/shared/components/TextInput.vue';
@@ -13,11 +13,7 @@ const keyword = ref<string | undefined>('');
 const showHelp = ref(false);
 const helpId = useId();
 
-type ListItem = Pick<itemSummary, 'id' | 'name' | 'imgUrl'> & {
-  tags: readonly tag[];
-};
-
-const items = ref<ListItem[]>([]);
+const items = ref<Item[]>([]);
 const isLoading = ref(true);
 const hasError = ref(false);
 
@@ -43,8 +39,8 @@ const visibleItems = computed(() => {
   return items.value.filter((item) =>
     terms.every((term) =>
       term.startsWith('tag:')
-        ? item.tags.some((tag) =>
-            tag.name.toLocaleLowerCase().includes(term.slice(4)),
+        ? (item.tags ?? []).some((tag) =>
+            tag.toLocaleLowerCase().includes(term.slice(4)),
           )
         : item.name.toLocaleLowerCase().includes(term),
     ),

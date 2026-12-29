@@ -10,12 +10,12 @@ const props = withDefaults(
     placeholder?: string;
     size?: 'md';
     inputAriaLabel?: string;
+    id?: string;
     fullWidth?: boolean;
     type?: 'text' | 'search';
   }>(),
   {
     size: 'md',
-    fullWidth: false,
     type: 'text',
   },
 );
@@ -28,13 +28,14 @@ const model = defineModel<string | undefined>({ default: '' });
 </script>
 
 <template>
-  <div class="background" :class="{ 'full-width': props.fullWidth }">
+  <div class="background" :class="{ fullWidth: props.fullWidth }">
     <div v-if="$slots['left']" class="side-icon">
       <slot name="left" />
     </div>
     <InputText
-      v-model="model"
       v-bind="$attrs"
+      :id="props.id"
+      v-model="model"
       unstyled
       class="text-input"
       :type="props.type"
@@ -67,9 +68,8 @@ const model = defineModel<string | undefined>({ default: '' });
   box-shadow: 0 0 0 1px var(--color-primary);
 }
 
-.full-width {
+.background.fullWidth {
   width: 100%;
-  min-width: 0;
 }
 
 .text-input {
