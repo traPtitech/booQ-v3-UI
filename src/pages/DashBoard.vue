@@ -2,77 +2,79 @@
   <AppHeader />
 
   <div :class="$style.container">
-    <p v-if="error" :class="$style.message">
+    <p v-if="error" role="alert" :class="$style.message">
       貸出情報の取得に失敗しました。時間をおいて再読み込みしてください。
     </p>
 
-    <div :class="$style.section">
-      <h2 :class="$style.sectionTitle">借りている物品</h2>
-      <div v-if="isLoading" :class="$style.scrollContainer">
-        <Skeleton
-          v-for="n in 3"
-          :key="n"
-          width="176px"
-          height="300px"
-          :class="$style.skeleton"
-        />
+    <template v-else>
+      <div :class="$style.section">
+        <h2 :class="$style.sectionTitle">借りている物品</h2>
+        <div v-if="isLoading" :class="$style.scrollContainer">
+          <Skeleton
+            v-for="n in 3"
+            :key="n"
+            width="176px"
+            height="300px"
+            :class="$style.skeleton"
+          />
+        </div>
+        <p v-else-if="borrowing.length === 0" :class="$style.message">
+          借りている物品はありません
+        </p>
+        <div v-else :class="$style.scrollContainer">
+          <DashboardItemCard
+            v-for="entry in borrowing"
+            :key="entry.transaction.id"
+            :entry="entry"
+            kind="borrowing"
+            :now="now"
+          >
+            <template #actions>
+              <RouterLink
+                v-if="
+                  entry.transaction.itemId !== undefined && entry.transaction.id
+                "
+                :to="{
+                  name: 'return-check',
+                  params: {
+                    itemId: entry.transaction.itemId,
+                    transactionId: entry.transaction.id,
+                  },
+                }"
+                :class="$style.returnLink"
+              >
+                返却する
+              </RouterLink>
+            </template>
+          </DashboardItemCard>
+        </div>
       </div>
-      <p v-else-if="borrowing.length === 0" :class="$style.message">
-        借りている物品はありません
-      </p>
-      <div v-else :class="$style.scrollContainer">
-        <DashboardItemCard
-          v-for="entry in borrowing"
-          :key="entry.transaction.id"
-          :entry="entry"
-          kind="borrowing"
-          :now="now"
-        >
-          <template #actions>
-            <RouterLink
-              v-if="
-                entry.transaction.itemId !== undefined && entry.transaction.id
-              "
-              :to="{
-                name: 'return-check',
-                params: {
-                  itemId: entry.transaction.itemId,
-                  transactionId: entry.transaction.id,
-                },
-              }"
-              :class="$style.returnLink"
-            >
-              返却する
-            </RouterLink>
-          </template>
-        </DashboardItemCard>
-      </div>
-    </div>
 
-    <div :class="$style.section">
-      <h2 :class="$style.sectionTitle">貸している物品</h2>
-      <div v-if="isLoading" :class="$style.scrollContainer">
-        <Skeleton
-          v-for="n in 3"
-          :key="n"
-          width="176px"
-          height="300px"
-          :class="$style.skeleton"
-        />
+      <div :class="$style.section">
+        <h2 :class="$style.sectionTitle">貸している物品</h2>
+        <div v-if="isLoading" :class="$style.scrollContainer">
+          <Skeleton
+            v-for="n in 3"
+            :key="n"
+            width="176px"
+            height="300px"
+            :class="$style.skeleton"
+          />
+        </div>
+        <p v-else-if="lending.length === 0" :class="$style.message">
+          貸している物品はありません
+        </p>
+        <div v-else :class="$style.scrollContainer">
+          <DashboardItemCard
+            v-for="entry in lending"
+            :key="entry.transaction.id"
+            :entry="entry"
+            kind="lending"
+            :now="now"
+          />
+        </div>
       </div>
-      <p v-else-if="lending.length === 0" :class="$style.message">
-        貸している物品はありません
-      </p>
-      <div v-else :class="$style.scrollContainer">
-        <DashboardItemCard
-          v-for="entry in lending"
-          :key="entry.transaction.id"
-          :entry="entry"
-          kind="lending"
-          :now="now"
-        />
-      </div>
-    </div>
+    </template>
   </div>
 </template>
 
