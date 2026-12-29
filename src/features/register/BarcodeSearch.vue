@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { Icon, loadIcon } from '@iconify/vue';
+import type { CSSProperties } from 'vue';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import type { Detector } from '@/shared/lib/barcodeDetector';
+import type { DetectedCode, Detector } from '@/shared/lib/barcodeDetector';
 import { createDetector } from '@/shared/lib/barcodeDetector';
 import ChipCard from '@/shared/components/ChipCard.vue';
 import type { BookCandidate } from './bookSearch';
@@ -8,6 +10,9 @@ import { BookSearchError, findByIsbn } from './bookSearch';
 import { toIsbn13 } from './isbn';
 
 const SCAN_INTERVAL_MS = 200;
+// 読み取れたことが分かるよう、読み取った映像とチェックを最低でもこの時間は見せる。
+const SUCCESS_MS = 800;
+const GUIDE_PADDING = 6;
 
 const emit = defineEmits<{ select: [book: BookCandidate] }>();
 const selectedId = defineModel<string | null>('selectedId', {
@@ -26,6 +31,8 @@ const state = ref<State>('starting');
 const isbn = ref('');
 const errorMessage = ref('');
 const video = ref<HTMLVideoElement | null>(null);
+const frame = ref<HTMLCanvasElement | null>(null);
+const guideStyle = ref<CSSProperties>();
 
 let detector: Detector | undefined;
 let stream: MediaStream | undefined;
@@ -33,7 +40,11 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 let controller: AbortController | undefined;
 let disposed = false;
 
-onMounted(start);
+onMounted(() => {
+  // アイコンは使うときにネットから取ってくるので、成功の表示に間に合うよう先に読み込む。
+  loadIcon('mdi:check-circle').catch(() => {});
+  start();
+});
 onBeforeUnmount(() => {
   disposed = true;
   stopCamera();
@@ -85,15 +96,16 @@ async function prepareDetector() {
 
 function scan() {
   timer = setTimeout(async () => {
-    if (state.value !== 'scanning' || !detector || !video.value) return;
+    if (state.value !== 'scanning' || !detector) return;
+    if (!video.value || !frame.value) return;
     try {
-      const codes = await detector.detect(video.value);
-      // 本の裏には ISBN（978・979 から始まる）と価格などのバーコードが並ぶので、ISBN だけを拾う。
-      const found = codes
-        .map((c) => toIsbn13(c.rawValue))
-        .find((c): c is string => c !== null);
-      if (found) {
-        lookUp(found);
+      captureFrame(video.value, frame.value);
+      const codes = await detector.detect(frame.value);
+      if (disposed || !video.value) return;
+      const picked = pickIsbn(codes, video.value);
+      if (picked) {
+        snapGuide(picked, video.value);
+        lookUp(picked.code);
         return;
       }
     } catch {
@@ -110,7 +122,11 @@ async function lookUp(code: string) {
   controller = new AbortController();
   const { signal } = controller;
   try {
-    const book = await findByIsbn(code, signal);
+    const [book] = await Promise.all([
+      findByIsbn(code, signal),
+      new Promise((resolve) => setTimeout(resolve, SUCCESS_MS)),
+    ]);
+    if (signal.aborted) return;
     if (!book) {
       state.value = 'not-found';
       return;
@@ -126,6 +142,52 @@ async function lookUp(code: string) {
         ? e.message
         : '本を探せませんでした。通信を確認してください';
   }
+}
+
+// 今の映像を1コマ写す。読み取りに使い、カメラを止めたあともそのまま見せる。
+function captureFrame(source: HTMLVideoElement, target: HTMLCanvasElement) {
+  target.width = source.videoWidth;
+  target.height = source.videoHeight;
+  target.getContext('2d')?.drawImage(source, 0, 0);
+}
+
+// 画面に見えている ISBN のうち、中心にいちばん近いものを選ぶ。
+// 本の裏には ISBN（978・979 から始まる）と価格などのバーコードが並ぶので、ISBN だけを拾う。
+function pickIsbn(codes: DetectedCode[], source: HTMLVideoElement) {
+  const { clientWidth, clientHeight, videoWidth, videoHeight } = source;
+  // 映像は object-fit: cover で出しているので、はみ出した分だけ画面の外にある。
+  const scale = Math.max(clientWidth / videoWidth, clientHeight / videoHeight);
+  return codes
+    .flatMap(({ rawValue, boundingBox: b }) => {
+      const code = toIsbn13(rawValue);
+      if (!code) return [];
+      // 表示の中心を原点にした位置。
+      const x = (b.x + b.width / 2 - videoWidth / 2) * scale;
+      const y = (b.y + b.height / 2 - videoHeight / 2) * scale;
+      if (Math.abs(x) > clientWidth / 2 || Math.abs(y) > clientHeight / 2) {
+        return [];
+      }
+      return [{ code, x, y, width: b.width * scale, height: b.height * scale }];
+    })
+    .sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))[0];
+}
+
+type PickedIsbn = NonNullable<ReturnType<typeof pickIsbn>>;
+
+// 枠を読み取ったバーコードの位置と大きさに合わせる。画面からはみ出さないようにする。
+function snapGuide(picked: PickedIsbn, source: HTMLVideoElement) {
+  const { clientWidth, clientHeight } = source;
+  const width = Math.min(picked.width + GUIDE_PADDING * 2, clientWidth);
+  const height = Math.min(picked.height + GUIDE_PADDING * 2, clientHeight);
+  const clamp = (v: number, max: number) => Math.min(Math.max(v, -max), max);
+  const x = clamp(picked.x, (clientWidth - width) / 2);
+  const y = clamp(picked.y, (clientHeight - height) / 2);
+  guideStyle.value = {
+    left: `calc(50% + ${x}px)`,
+    top: `calc(50% + ${y}px)`,
+    width: `${width}px`,
+    height: `${height}px`,
+  };
 }
 
 function stopCamera() {
@@ -159,7 +221,9 @@ function cameraErrorMessage(e: unknown) {
 <template>
   <section :class="$style.scanner">
     <div
-      v-show="state === 'starting' || state === 'scanning'"
+      v-show="
+        state === 'starting' || state === 'scanning' || state === 'looking-up'
+      "
       :class="$style.camera"
     >
       <video
@@ -169,7 +233,22 @@ function cameraErrorMessage(e: unknown) {
         playsinline
         aria-label="カメラの映像"
       />
-      <div :class="$style.guide" aria-hidden="true" />
+      <canvas
+        v-show="state === 'looking-up'"
+        ref="frame"
+        :class="$style.frame"
+        aria-hidden="true"
+      />
+      <div
+        :class="[$style.guide, state === 'looking-up' && $style.success]"
+        :style="state === 'looking-up' ? guideStyle : undefined"
+        aria-hidden="true"
+      />
+      <Icon
+        v-if="state === 'looking-up'"
+        icon="mdi:check-circle"
+        :class="$style.check"
+      />
     </div>
     <div :class="$style.footer">
       <p
@@ -182,7 +261,7 @@ function cameraErrorMessage(e: unknown) {
           から始まるもの）を枠に映してください
         </template>
         <template v-else-if="state === 'looking-up'">
-          ISBN {{ isbn }} の本を探しています…
+          ISBN {{ isbn }} を読み取りました。本を探しています…
         </template>
         <template v-else-if="state === 'found'">
           ISBN {{ isbn }} の本を読み取りました
@@ -226,6 +305,14 @@ function cameraErrorMessage(e: unknown) {
   object-fit: cover;
 }
 
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .guide {
   position: absolute;
   inset: 50% auto auto 50%;
@@ -234,6 +321,45 @@ function cameraErrorMessage(e: unknown) {
   border: 2px solid var(--color-primary);
   border-radius: 4px;
   transform: translate(-50%, -50%);
+}
+
+.success {
+  transition: 250ms ease-out;
+  transition-property: top, left, width, height;
+}
+
+.check {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: var(--color-primary);
+  background: #fff;
+  animation: pop 300ms 150ms ease-out backwards;
+}
+
+@keyframes pop {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+
+  70% {
+    scale: 1.15;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success {
+    transition: none;
+  }
+
+  .check {
+    animation: none;
+  }
 }
 
 .footer {

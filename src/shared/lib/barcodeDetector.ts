@@ -1,7 +1,13 @@
 import type { BarcodeFormat } from 'barcode-detector/ponyfill';
 
+export interface DetectedCode {
+  rawValue: string;
+  // 渡した画像の中での位置（画像のピクセル単位）。
+  boundingBox: DOMRectReadOnly;
+}
+
 export interface Detector {
-  detect(source: ImageBitmapSource): Promise<{ rawValue: string }[]>;
+  detect(source: ImageBitmapSource): Promise<DetectedCode[]>;
 }
 
 // ブラウザの BarcodeDetector が指定の形式を読めるならそれを使い、読めなければ
