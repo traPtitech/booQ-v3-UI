@@ -11,90 +11,95 @@ fetcher.configure({
   use: [], // middlewares
 });
 
-// create fetch operations
+// items
 export const getItems = fetcher.path('/items').method('get').create();
-
-export const getItem = fetcher.path('/items/{itemId}').method('get').create();
-
+export const postItem = fetcher.path('/items').method('post').create();
+export const getItemDetail = fetcher
+  .path('/items/{itemId}')
+  .method('get')
+  .create();
+export const patchItem = fetcher
+  .path('/items/{itemId}')
+  .method('patch')
+  .create();
 export const deleteItem = fetcher
   .path('/items/{itemId}')
   .method('delete')
   .create();
 
-export const editItem = fetcher
-  .path('/items/{itemId}')
-  .method('parameters')
-  .create();
-
+// comments / likes
 export const postComment = fetcher
   .path('/items/{itemId}/comments')
-  .method('parameters')
-  .create();
-
-export const postItemOwners = fetcher
-  .path('/items/{itemId}/owners')
   .method('post')
   .create();
-
-export const deleteItemOwners = fetcher
-  .path('/items/{itemId}/owners/{ownershipId}')
-  .method('parameters')
-  .create();
-
-export const postBorrowEquipment = fetcher
-  .path('/items/{itemId}/borrowing/equipment')
-  .method('post')
-  .create();
-
-export const postBorrowEquipmentReturn = fetcher
-  .path('/items/{itemId}/borrowing/equipment/return')
-  .method('post')
-  .create();
-
-export const postBorrow = fetcher
-  .path('/items/{itemId}/owners/{ownershipId}/borrowings')
-  .method('post')
-  .create();
-
-export const getBorrowingById = fetcher
-  .path('/items/{itemId}/owners/{ownershipId}/borrowings/{borrowingId}')
-  .method('get')
-  .create();
-
-export const postBorrowReply = fetcher
-  .path('/items/{itemId}/owners/{ownershipId}/borrowings/{borrowingId}/reply')
-  .method('post')
-  .create();
-
-export const postReturn = fetcher
-  .path('/items/{itemId}/owners/{ownershipId}/borrowings/{borrowingId}/return')
-  .method('post')
-  .create();
-
-export const addLike = fetcher
+export const postLike = fetcher
   .path('/items/{itemId}/likes')
   .method('post')
   .create();
+export const deleteLike = fetcher
+  .path('/items/{itemId}/likes')
+  .method('delete')
+  .create();
 
+// ownerships
+export const postOwnership = fetcher
+  .path('/items/{itemId}/ownerships')
+  .method('post')
+  .create();
+export const patchOwnership = fetcher
+  .path('/items/{itemId}/ownerships')
+  .method('patch')
+  .create({ ownerKind: true, ownerId: true });
+export const deleteOwnership = fetcher
+  .path('/items/{itemId}/ownerships')
+  .method('delete')
+  .create({ ownerKind: true, ownerId: true });
+
+// transactions
+export const getTransactions = fetcher
+  .path('/transactions')
+  .method('get')
+  .create();
+export const postBorrow = fetcher.path('/transactions').method('post').create();
+export const postReturn = fetcher
+  .path('/transactions/{transactionId}/return')
+  .method('post')
+  .create();
+
+// transaction requests
+export const getBorrowRequests = fetcher
+  .path('/transaction-requests')
+  .method('get')
+  .create();
+export const postBorrowRequest = fetcher
+  .path('/transaction-requests')
+  .method('post')
+  .create();
+export const postBorrowRequestApprove = fetcher
+  .path('/transaction-requests/{requestId}/approve')
+  .method('post')
+  .create();
+export const postBorrowRequestReject = fetcher
+  .path('/transaction-requests/{requestId}/reject')
+  .method('post')
+  .create();
+export const postBorrowRequestCancel = fetcher
+  .path('/transaction-requests/{requestId}/cancel')
+  .method('post')
+  .create();
+
+// files
 export const postFile = fetcher.path('/files').method('post').create();
-
 export const getFile = fetcher.path('/files/{fileId}').method('get').create();
 
-export type itemPosted = components['schemas']['itemPosted'];
-export type itemSummary = components['schemas']['itemSummary'];
-export type comment = components['schemas']['comment'];
-export type postComment = components['schemas']['postComment'];
-export type transaction = components['schemas']['transaction'];
-export type transactionEquipment =
-  components['schemas']['transactionEquipment'];
-export type borrowRequest = components['schemas']['borrowRequest'];
-export type borrowRequestEquipment =
-  components['schemas']['borrowRequestEquipment'];
-export type borrowing = components['schemas']['borrowing'];
-export type borrowReply = components['schemas']['itemPosted'];
-export type borrowReturn = components['schemas']['borrowReturn'];
-export type ownership = components['schemas']['ownership'];
-export type postOwnership = components['schemas']['postOwnership'];
-export type tag = components['schemas']['tag'];
-export type owner = components['schemas']['owner'];
-export type file = components['schemas']['file'];
+type Schemas = components['schemas'];
+export type Item = Schemas['item'];
+export type ItemPostRequest = Schemas['itemPostRequest'];
+export type ItemDetail = Schemas['itemDetail'];
+export type Ownership = Schemas['ownership'];
+export type Transaction = Schemas['transaction'];
+export type TransactionRequest = Schemas['transactionRequest'];
+export type Comment = Schemas['comment'];
+export type Like = Schemas['like'];
+export type BorrowRequest = Schemas['borrowRequest'];
+export type FileInfo = Schemas['file'];
