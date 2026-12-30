@@ -4,7 +4,9 @@
       <AppLogo />
     </div>
     <div :class="$style.actions">
-      <button type="button" :class="$style.registerButton">物品を登録</button>
+      <RouterLink :to="{ name: 'register' }" :class="$style.registerButton">
+        物品を登録
+      </RouterLink>
       <IconAvatar :name="userName" :pixel="32" />
     </div>
   </header>
@@ -57,7 +59,13 @@ const userName = myUserId;
   font-weight: 700;
   line-height: normal;
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
+}
+
+.registerButton:focus-visible {
+  outline: 2px solid var(--color-border);
+  outline-offset: 2px;
 }
 
 .registerButton:hover {
