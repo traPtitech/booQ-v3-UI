@@ -10,6 +10,8 @@ import type { RegisterFormValues } from './types';
 
 const props = defineProps<{
   disabled?: boolean;
+  // booQ にすでにある物品を選んだとき。注意書きを出す。
+  existing?: boolean;
   submitting?: boolean;
   submitError?: string;
 }>();
@@ -66,6 +68,10 @@ function submit() {
         <span :class="$style.label">備品として登録する</span>
         <CheckboxField v-model="values.equipment" :disabled="disabled" />
       </label>
+      <p v-if="existing && !disabled" :class="$style.note">
+        booQ
+        にすでにある物品です。名前などを変えると、この物品の情報も変わります。
+      </p>
       <p v-if="submitError" :class="$style.error" role="alert">
         {{ submitError }}
       </p>
@@ -131,6 +137,12 @@ function submit() {
 
 .submit {
   width: 100%;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-dimmed);
+  font-size: 14px;
 }
 
 .error {

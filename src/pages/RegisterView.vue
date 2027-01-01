@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue';
 import { computed, onBeforeUnmount, ref } from 'vue';
+import BookSearch from '@/features/register/BookSearch.vue';
 import RegisterForm from '@/features/register/RegisterForm.vue';
+import type { BookCandidate } from '@/features/register/bookSearch';
 import { mockRegister } from '@/features/register/mockRegister';
 import type { RegisterMethod } from '@/features/register/types';
 import { emptyForm } from '@/features/register/types';
@@ -12,8 +14,8 @@ import RadioCard from '@/shared/components/RadioCard.vue';
 const methods: { value: RegisterMethod; title: string; content: string }[] = [
   {
     value: 'search',
-    title: '本の名前から登録',
-    content: '本の名前で検索して登録',
+    title: '名前から登録',
+    content: '名前で検索して登録',
   },
   {
     value: 'barcode',
@@ -29,8 +31,12 @@ const methods: { value: RegisterMethod; title: string; content: string }[] = [
 
 const method = ref<RegisterMethod>('search');
 const form = ref(emptyForm());
-const found = ref(false);
-const formDisabled = computed(() => method.value !== 'manual' && !found.value);
+const selectedBookId = ref<string | null>(null);
+// 検索で booQ にすでにある物品を選んだときの ID。
+const existingItemId = ref<number | null>(null);
+const formDisabled = computed(
+  () => method.value !== 'manual' && selectedBookId.value === null,
+);
 
 const submitting = ref(false);
 const submitError = ref('');
@@ -41,9 +47,31 @@ onBeforeUnmount(() => controller?.abort());
 function changeMethod(value: string | undefined) {
   if (!value || value === method.value) return;
   method.value = value as RegisterMethod;
-  found.value = false;
+  selectedBookId.value = null;
+  existingItemId.value = null;
   form.value = emptyForm();
   submitError.value = '';
+}
+
+// 選んだ本で名前・説明文・画像を埋め、ISBN を控える。booQ にある物品ならタグもその物品のものにする。
+// 外部の書誌情報にはタグがないので、入力済みのタグを残す（直前に選んだ物品のタグは残さない）。
+// 備品のチェックはそのまま。
+function fillFromBook(book: BookCandidate) {
+  const tags =
+    book.itemId !== null
+      ? [...book.tags]
+      : existingItemId.value !== null
+        ? []
+        : form.value.tags;
+  existingItemId.value = book.itemId;
+  form.value = {
+    ...form.value,
+    isbn: book.isbn,
+    name: book.title,
+    description: book.description,
+    image: book.imgUrl ? { kind: 'url', url: book.imgUrl } : null,
+    tags,
+  };
 }
 
 async function submit() {
@@ -52,10 +80,15 @@ async function submit() {
   submitting.value = true;
   submitError.value = '';
   try {
-    const registered = await mockRegister(form.value, controller.signal);
+    const registered = await mockRegister(
+      form.value,
+      existingItemId.value,
+      controller.signal,
+    );
     notification.value = `「${registered.name}」を登録しました`;
     form.value = emptyForm();
-    found.value = false;
+    selectedBookId.value = null;
+    existingItemId.value = null;
   } catch {
     if (controller.signal.aborted) return;
     submitError.value = '登録できませんでした。もう一度お試しください。';
@@ -95,18 +128,18 @@ async function submit() {
       />
     </div>
     <template v-if="method !== 'manual'">
-      <div :class="$style.pending">
-        {{
-          method === 'search'
-            ? '本の検索は準備中です'
-            : 'バーコードの読み取りは準備中です'
-        }}
-      </div>
+      <BookSearch
+        v-if="method === 'search'"
+        v-model:selected-id="selectedBookId"
+        @select="fillFromBook"
+      />
+      <div v-else :class="$style.pending">バーコードの読み取りは準備中です</div>
       <Icon icon="mdi:chevron-double-down" :class="$style.arrow" />
     </template>
     <RegisterForm
       v-model="form"
       :disabled="formDisabled"
+      :existing="existingItemId !== null"
       :submitting="submitting"
       :submit-error="submitError"
       @submit="submit"
