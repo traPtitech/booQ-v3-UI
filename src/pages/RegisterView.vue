@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue';
 import { computed, onBeforeUnmount, ref } from 'vue';
+import BarcodeSearch from '@/features/register/BarcodeSearch.vue';
 import BookSearch from '@/features/register/BookSearch.vue';
 import RegisterForm from '@/features/register/RegisterForm.vue';
 import type { BookCandidate } from '@/features/register/bookSearch';
@@ -133,7 +134,11 @@ async function submit() {
         v-model:selected-id="selectedBookId"
         @select="fillFromBook"
       />
-      <div v-else :class="$style.pending">バーコードの読み取りは準備中です</div>
+      <BarcodeSearch
+        v-else
+        v-model:selected-id="selectedBookId"
+        @select="fillFromBook"
+      />
       <Icon icon="mdi:chevron-double-down" :class="$style.arrow" />
     </template>
     <RegisterForm
@@ -161,17 +166,6 @@ async function submit() {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-}
-
-.pending {
-  display: flex;
-  min-height: 160px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 4px;
-  color: var(--color-text-dimmed);
-  background: var(--color-secondary-container);
-  font-weight: 700;
 }
 
 .arrow {
