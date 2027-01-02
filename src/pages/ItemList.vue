@@ -23,6 +23,8 @@ const loadItems = async () => {
 
   try {
     const { data } = await getItems({});
+    // 認証画面の HTML など、200 でも一覧以外が返った場合は取得失敗として扱う
+    if (!Array.isArray(data)) throw new Error('Unexpected response');
     items.value = data;
   } catch {
     hasError.value = true;
