@@ -216,10 +216,9 @@ const visibleItems = computed(() => {
 }
 
 .items {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 160px);
   justify-content: center;
-  align-content: flex-start;
   gap: 32px;
   margin: 0;
   padding: 0;
@@ -228,10 +227,8 @@ const visibleItems = computed(() => {
 
 .item {
   display: flex;
-  width: 160px;
   min-width: 0;
   flex-direction: column;
-  align-items: flex-start;
   gap: 4px;
 }
 
@@ -285,11 +282,8 @@ const visibleItems = computed(() => {
   }
 
   .items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 16px;
-  }
-
-  .item {
-    width: calc((100% - 16px) / 2);
   }
 
   .cover {
