@@ -16,15 +16,16 @@ const helpId = useId();
 const items = ref<Item[]>([]);
 const isLoading = ref(true);
 const hasError = ref(false);
+/** 画像の読み込みに失敗した物品の ID */
+const failedImageIds = ref(new Set<number>());
 
 const loadItems = async () => {
   isLoading.value = true;
   hasError.value = false;
+  failedImageIds.value.clear();
 
   try {
     const { data } = await getItems({});
-    // 認証画面の HTML など、200 でも一覧以外が返った場合は取得失敗として扱う
-    if (!Array.isArray(data)) throw new Error('Unexpected response');
     items.value = data;
   } catch {
     hasError.value = true;
@@ -114,13 +115,14 @@ const visibleItems = computed(() => {
         >
           <li v-for="item in visibleItems" :key="item.id" :class="$style.item">
             <img
-              v-if="item.imgUrl"
+              v-if="item.imgUrl && !failedImageIds.has(item.id)"
               :src="item.imgUrl"
               :alt="`${item.name}の画像`"
               :class="$style.cover"
               width="160"
               height="227"
               loading="lazy"
+              @error="failedImageIds.add(item.id)"
             />
             <div v-else :class="[$style.cover, $style.noImage]">画像なし</div>
             <p :class="$style.itemName">{{ item.name }}</p>
@@ -164,14 +166,14 @@ const visibleItems = computed(() => {
 }
 
 .searchRow {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
 }
 
 .help {
   position: relative;
-  flex: 0 0 28px;
 }
 
 .helpButton {
