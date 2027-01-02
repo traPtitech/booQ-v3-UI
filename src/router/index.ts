@@ -1,6 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router';
 import { createRouter, createWebHistory } from 'vue-router';
-import RegisterView from '@/pages/registerView.vue';
+import RegisterView from '@/pages/RegisterView.vue';
 import ReturnCheck from '@/pages/ReturnCheck.vue';
 export const routerHistory = createWebHistory();
 
