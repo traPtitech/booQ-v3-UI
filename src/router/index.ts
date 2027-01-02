@@ -25,7 +25,7 @@ const routes: RouteRecordRaw[] = [
     component: RegisterView,
   },
   {
-    path: '/return-check/:userName/:itemId',
+    path: '/return-check/:itemId/:transactionId',
     name: 'return-check',
     component: ReturnCheck,
   },

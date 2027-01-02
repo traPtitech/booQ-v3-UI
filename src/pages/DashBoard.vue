@@ -28,7 +28,25 @@
             :entry="entry"
             kind="borrowing"
             :now="now"
-          />
+          >
+            <template #actions>
+              <RouterLink
+                v-if="
+                  entry.transaction.itemId !== undefined && entry.transaction.id
+                "
+                :to="{
+                  name: 'return-check',
+                  params: {
+                    itemId: entry.transaction.itemId,
+                    transactionId: entry.transaction.id,
+                  },
+                }"
+                :class="$style.returnLink"
+              >
+                返却する
+              </RouterLink>
+            </template>
+          </DashboardItemCard>
         </div>
       </div>
 
@@ -109,6 +127,23 @@ onMounted(async () => {
 
 .skeleton {
   flex: 0 0 auto;
+}
+
+.returnLink {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  color: var(--color-text-on-primary);
+  background: var(--color-primary);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.returnLink:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-hover);
 }
 
 .message {
