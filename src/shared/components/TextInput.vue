@@ -13,6 +13,7 @@ const props = withDefaults(
     id?: string;
     fullWidth?: boolean;
     type?: 'text' | 'search';
+    required?: boolean;
   }>(),
   {
     size: 'md',
@@ -41,6 +42,7 @@ const model = defineModel<string | undefined>({ default: '' });
       :type="props.type"
       :placeholder="props.placeholder"
       :aria-label="props.inputAriaLabel"
+      :required="props.required"
       @focus="emit('focus', $event)"
     />
     <div v-if="$slots['right']" class="side-icon">
