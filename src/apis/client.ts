@@ -1,6 +1,19 @@
-import { Fetcher } from 'openapi-typescript-fetch';
+import { ApiError, Fetcher } from 'openapi-typescript-fetch';
+import type { Middleware } from 'openapi-typescript-fetch';
 
 import type { paths, components } from './openapi';
+
+/**
+ * 認証画面などの HTML が 200 で返ってきた場合も、API のエラーとして扱う。
+ * そのまま返すと、呼び出し側が文字列を API のデータとして扱ってしまう。
+ */
+const rejectHtmlResponse: Middleware = async (url, init, next) => {
+  const response = await next(url, init);
+  if (response.headers.get('content-type')?.includes('text/html')) {
+    throw new ApiError(response);
+  }
+  return response;
+};
 
 // declare fetcher for paths
 const fetcher = Fetcher.for<paths>();
@@ -8,7 +21,7 @@ const fetcher = Fetcher.for<paths>();
 fetcher.configure({
   baseUrl: '/api',
   init: {},
-  use: [], // middlewares
+  use: [rejectHtmlResponse], // middlewares
 });
 
 // items

@@ -12,10 +12,12 @@ const props = withDefaults(
     inputAriaLabel?: string;
     id?: string;
     fullWidth?: boolean;
+    type?: 'text' | 'search';
     required?: boolean;
   }>(),
   {
     size: 'md',
+    type: 'text',
   },
 );
 
@@ -37,6 +39,7 @@ const model = defineModel<string | undefined>({ default: '' });
       v-model="model"
       unstyled
       class="text-input"
+      :type="props.type"
       :placeholder="props.placeholder"
       :aria-label="props.inputAriaLabel"
       :required="props.required"
